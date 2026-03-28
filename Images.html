@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./logo/favicon.png" type="image/png">
+    <title>Gallery - Dai-Ichi Martial Arts Karate Academy</title>
+
+    <style>
+        /* ════════════════════════════════════════════
+           VARIABLES  (identical to index.html)
+        ════════════════════════════════════════════ */
+        :root {
+            --orange:       #ff6600;
+            --orange-hover: #ff8533;
+            --orange-glow:  rgba(255, 102, 0, 0.20);
+            --white:        #ffffff;
+            --light:        #e0e0e0;
+            --muted:        #999999;
+            --border:       #333333;
+            --radius:       12px;
+            --shadow:       0 4px 16px rgba(0, 0, 0, 0.5);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ════════════════════════════════════════════
+           RESET
+        ════════════════════════════════════════════ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            color: #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+        img { max-width: 100%; display: block; }
+        a   { text-decoration: none; color: inherit; }
+        ul  { list-style: none; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar       { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--orange); }
+
+        /* ════════════════════════════════════════════
+           HEADER  (exact copy from index.html)
+        ════════════════════════════════════════════ */
+        .header {
+            background: linear-gradient(90deg, #111111 0%, #1a1a1a 100%);
+            padding: 0.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--orange);
+        }
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 2rem;
+        }
+        .logo-section {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            width: 100%;
+            gap: 1rem;
+        }
+        .logo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--orange);
+            flex-shrink: 0;
+        }
+        .center-text { text-align: center; }
+        .academy-name {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--white);
+            text-shadow: 1px 1px 4px rgba(0,0,0,.6);
+            line-height: 1.3;
+            margin: 0;
+            letter-spacing: .5px;
+        }
+        .academy-subtext {
+            color: var(--orange);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 2px 0;
+            letter-spacing: .3px;
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            gap: 0.75rem;
+        }
+        .navbar {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .nav-link {
+            padding: 0.5rem 0.9rem;
+            background: #2a2a2a;
+            color: #e0e0e0;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.25s ease;
+            font-weight: 500;
+            font-size: 0.875rem;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--orange);
+            color: var(--white);
+            border-color: var(--orange);
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(255,102,0,.35);
+        }
+        .menu-toggle {
+            display: none;
+            background: var(--orange);
+            border: none;
+            color: var(--white);
+            font-size: 1.4rem;
+            padding: 0.45rem 0.9rem;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background .25s ease;
+        }
+        .menu-toggle:hover { background: var(--orange-hover); }
+
+        /* ════════════════════════════════════════════
+           MAIN
+        ════════════════════════════════════════════ */
+        .main-content { flex: 1; }
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* ════════════════════════════════════════════
+           HERO  (same style as index.html)
+        ════════════════════════════════════════════ */
+        .hero {
+            background: #1a1a1a;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 50px 40px;
+            margin-bottom: 1.75rem;
+            border: 2px solid var(--border);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(255,102,0,0.07) 0%, transparent 65%);
+            pointer-events: none;
+        }
+        .hero h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            line-height: 1.2;
+            position: relative;
+        }
+        .hero h2 span { color: var(--orange); }
+        .hero p {
+            max-width: 640px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: clamp(14px, 1.4vw, 16px);
+            line-height: 1.85;
+            position: relative;
+        }
+
+        /* ════════════════════════════════════════════
+           GALLERY SECTION WRAPPER  (same card style)
+        ════════════════════════════════════════════ */
+        .gallery-section {
+            background: #1a1a1a;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+            border: 2px solid var(--border);
+        }
+        .gallery-section h2 {
+            color: var(--orange);
+            margin-bottom: 1.25rem;
+            font-size: 1.4rem;
+            border-bottom: 3px solid var(--orange);
+            padding-bottom: 0.6rem;
+        }
+
+        /* ════════════════════════════════════════════
+           UNIFORM PHOTO GRID
+           All images: same height, same width, 3-col
+        ════════════════════════════════════════════ */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .photo-card {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            aspect-ratio: 4 / 3;          /* uniform h/w for every image */
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.96);
+            transition: opacity 0.55s ease, transform 0.55s ease,
+                        border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .photo-card.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .photo-card:hover {
+            border-color: var(--orange);
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: var(--shadow-hover);
+        }
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .photo-card:hover img { transform: scale(1.07); }
+
+        /* Hover overlay */
+        .photo-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 40%, transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 16px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .photo-card:hover .photo-overlay { opacity: 1; }
+        .photo-overlay h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 3px;
+            letter-spacing: 0.8px;
+        }
+        .photo-overlay p {
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        /* Zoom icon badge */
+        .zoom-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 32px;
+            height: 32px;
+            background: rgba(255,102,0,0.85);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            pointer-events: none;
+        }
+        .photo-card:hover .zoom-badge {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ════════════════════════════════════════════
+           LIGHTBOX MODAL
+        ════════════════════════════════════════════ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.92);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            animation: fadeIn 0.2s ease;
+        }
+        .modal-overlay.open { display: flex; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .modal-box {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 2px solid var(--orange);
+            box-shadow: 0 0 60px rgba(255,102,0,0.3);
+        }
+        .modal-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 85vh;
+            object-fit: contain;
+            background: #111;
+        }
+        .modal-caption {
+            background: #1a1a1a;
+            padding: 14px 18px;
+        }
+        .modal-caption h4 {
+            color: var(--orange);
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+        .modal-caption p { color: var(--muted); font-size: 0.85rem; }
+
+        /* Close button */
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            background: rgba(0,0,0,0.7);
+            border: 2px solid var(--orange);
+            color: var(--white);
+            font-size: 1.3rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            transition: background 0.2s ease;
+            z-index: 10;
+        }
+        .modal-close:hover { background: var(--orange); }
+
+        /* Prev / Next */
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.7);
+            border: 2px solid var(--orange);
+            color: var(--white);
+            font-size: 1.4rem;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+            z-index: 10;
+        }
+        .modal-nav:hover { background: var(--orange); }
+        .modal-prev { left: -54px; }
+        .modal-next { right: -54px; }
+
+        /* ════════════════════════════════════════════
+           FOOTER  (exact copy from index.html)
+        ════════════════════════════════════════════ */
+        .footer {
+            background: #111111;
+            border-top: 3px solid var(--orange);
+            padding: 50px 0 0;
+            margin-top: auto;
+            width: 100%;
+        }
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .footer-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border);
+        }
+        .footer-section {
+            padding: 0 40px;
+            border-right: 1px solid var(--border);
+        }
+        .footer-section:first-child { padding-left: 0; }
+        .footer-section:last-child  { padding-right: 0; border-right: none; }
+        .footer-section h4 {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--orange);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 18px;
+        }
+        .footer-section p {
+            color: var(--muted);
+            font-size: 0.875rem;
+            line-height: 1.9;
+        }
+        .footer-section a {
+            display: block;
+            color: var(--muted);
+            font-size: 0.875rem;
+            margin-bottom: 8px;
+            transition: color 0.25s ease;
+        }
+        .footer-section a:hover { color: var(--orange); }
+        .footer-bottom {
+            padding: 24px 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+        .footer-bottom p {
+            color: #e0e0e0;
+            font-size: 0.875rem;
+            line-height: 2;
+        }
+        .footer-bottom-socials {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .footer-bottom-socials a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--muted);
+            font-size: 0.85rem;
+            transition: color 0.25s ease;
+            text-decoration: none;
+        }
+        .footer-bottom-socials a:hover { color: var(--orange); }
+        .footer-bottom-socials .sicon {
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+        .sicon-ig  { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+        .sicon-yt  { background: #ff0000; border-radius: 4px; }
+
+        /* Developer credit bar */
+        .footer-credit {
+            background: #0e0e0e;
+            border-top: 1px solid var(--border);
+            padding: 0.9rem 2rem;
+            text-align: center;
+            width: 100%;
+        }
+        .footer-credit-inner {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .footer-credit-inner p { color: #e0e0e0; font-size: 0.9rem; }
+        .footer-credit-inner span { color: var(--orange); font-weight: bold; }
+        .dev-icons {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .dev-icons a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            font-size: 0.82rem;
+            transition: color 0.25s ease;
+            text-decoration: none;
+        }
+        .dev-icons a:hover { color: var(--orange); }
+        .dev-icons .sicon {
+            width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        /* ════════════════════════════════════════════
+           PRINT
+        ════════════════════════════════════════════ */
+        @media print {
+            .header, .footer, .footer-credit, button, .modal-overlay { display: none; }
+        }
+
+        /* ════════════════════════════════════════════
+           RESPONSIVE — 1024px
+        ════════════════════════════════════════════ */
+        @media (max-width: 1024px) {
+            .photo-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-info { grid-template-columns: repeat(2, 1fr); }
+            .footer-section {
+                padding: 0 30px 30px 30px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .footer-section:first-child  { padding-left: 0; }
+            .footer-section:nth-child(2) { padding-right: 0; border-bottom: none; }
+            .footer-section:last-child   {
+                grid-column: 1 / -1;
+                padding: 30px 0 0 0;
+                border-bottom: none;
+            }
+            .modal-prev { left: -46px; }
+            .modal-next { right: -46px; }
+        }
+
+        /* ════════════════════════════════════════════
+           RESPONSIVE — 768px
+        ════════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .header-content { padding: 0.75rem 1rem; }
+            .academy-name   { font-size: 1.2rem; }
+            .logo           { width: 54px; height: 54px; }
+            .academy-subtext{ font-size: 0.78rem; }
+
+            .nav-container  { flex-direction: column; align-items: stretch; }
+            .navbar {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 0.3rem;
+                justify-content: center;
+                align-items: center;
+            }
+            .navbar.active  { display: flex; }
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                margin-bottom: 0.3rem;
+            }
+            .nav-link {
+                width: 100%;
+                text-align: center;
+                font-size: 0.9rem;
+            }
+
+            .container { padding: 0 1rem; margin: 1.25rem auto; }
+            .hero { padding: 30px 20px; }
+
+            .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .photo-overlay { opacity: 1; }
+
+            .footer { padding: 36px 0 0; }
+            .footer-content { padding: 0 1.25rem; }
+            .footer-info { grid-template-columns: 1fr; }
+            .footer-section {
+                padding: 0 0 28px 0;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                text-align: center;
+            }
+            .footer-section:first-child  { padding-left: 0; }
+            .footer-section:nth-child(2) { border-bottom: 1px solid var(--border); }
+            .footer-section:last-child   {
+                grid-column: auto;
+                padding: 28px 0 0 0;
+                border-bottom: none;
+            }
+            .footer-section a { display: block; text-align: center; }
+
+            .modal-prev { left: 6px; }
+            .modal-next { right: 6px; }
+            .dev-icons  { flex-wrap: wrap; justify-content: center; }
+        }
+
+        /* ════════════════════════════════════════════
+           RESPONSIVE — 480px
+        ════════════════════════════════════════════ */
+        @media (max-width: 480px) {
+            .academy-name { font-size: 1rem; }
+            .logo         { width: 42px; height: 42px; }
+            .photo-grid   { grid-template-columns: 1fr; }
+            .footer-credit { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ════ HEADER ════════════════════════════════════════════════ -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="logo/1.jpg" alt="Logo 1" class="logo">
+                <div class="center-text">
+                    <h1 class="academy-name">DAI-ICHI MARTIAL ARTS ACADEMY PUNE, INDIA</h1>
+                    <p class="academy-subtext">Affiliated To</p>
+                    <p class="academy-subtext">JAPAN KARATE-DO RYOBU-KAI INTERNATIONAL</p>
+                </div>
+                <img src="logo/2.jpg" alt="Logo 2" class="logo">
+            </div>
+
+            <div class="nav-container">
+                <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">&#9776;</button>
+                <nav class="navbar" id="navMenu">
+                    <a href="index.html"   class="nav-link">Home</a>
+                    <a href="About.html"   class="nav-link">About Us</a>
+                    <a href="Team.html"    class="nav-link">Our Team</a>
+                    <a href="Images.html"  class="nav-link active">Gallery</a>
+                    <a href="Contact.html" class="nav-link">Contact Us</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ════ MAIN ══════════════════════════════════════════════════ -->
+    <main class="main-content">
+        <div class="container">
+
+            <!-- Hero -->
+            <section class="hero">
+                <h2>Our <span>Gallery</span></h2>
+                <p>A glimpse into our dojo — functions, ceremonies, competitions, and daily training sessions that shape our champions.</p>
+            </section>
+
+            <!-- ══════════════════════════════════════════
+                 SECTION 1 — Annual Function 2024
+                 Replace src paths with your actual images.
+                 Add or remove <div class="photo-card"> blocks as needed.
+            ══════════════════════════════════════════ -->
+            <div class="gallery-section">
+                <h2>Black Belt 2024 Function</h2>
+                <div class="photo-grid" data-section="Annual Function 2024">
+
+                    <div class="photo-card" data-title="Opening Ceremony" data-desc="Grand opening of the Annual Function 2024">
+                        <img src="images/functions/annual2024_1.jpg" alt="Opening Ceremony" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Opening Ceremony</h4>
+                            <p>Grand opening of the Annual Function 2024</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Belt Grading Ceremony" data-desc="Students receiving their new belt ranks">
+                        <img src="images/functions/annual2024_2.jpg" alt="Belt Grading" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Belt Grading Ceremony</h4>
+                            <p>Students receiving their new belt ranks</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Chief Guest Address" data-desc="Chief Guest inspiring the students">
+                        <img src="images/functions/annual2024_3.jpg" alt="Chief Guest" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Chief Guest Address</h4>
+                            <p>Chief Guest inspiring the students</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Trophy Distribution" data-desc="Winners receiving their trophies and medals">
+                        <img src="images/functions/annual2024_4.jpg" alt="Trophy Distribution" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Trophy Distribution</h4>
+                            <p>Winners receiving their trophies and medals</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Group Photo" data-desc="Academy family — students, parents & instructors">
+                        <img src="images/functions/annual2024_5.jpg" alt="Group Photo" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Group Photo</h4>
+                            <p>Academy family — students, parents &amp; instructors</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Kata Demonstration" data-desc="Senior students performing kata on stage">
+                        <img src="images/functions/annual2024_6.jpg" alt="Kata Demo" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Kata Demonstration</h4>
+                            <p>Senior students performing kata on stage</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════
+                 SECTION 2 — Tournament / Competition
+            ══════════════════════════════════════════ -->
+            <div class="gallery-section">
+                <h2>🥇 Tournaments &amp; Competitions</h2>
+                <div class="photo-grid" data-section="Tournaments">
+
+                    <div class="photo-card" data-title="State Championship" data-desc="Competing at the State Karate Championship">
+                        <img src="images/tournaments/tourney_1.jpg" alt="State Championship" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>State Championship</h4>
+                            <p>Competing at the State Karate Championship</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Gold Medal Win" data-desc="Our student clinching the gold medal">
+                        <img src="images/tournaments/tourney_2.jpg" alt="Gold Medal" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Gold Medal Win</h4>
+                            <p>Our student clinching the gold medal</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Kumite Match" data-desc="Intense sparring at the district tournament">
+                        <img src="images/tournaments/tourney_3.jpg" alt="Kumite" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Kumite Match</h4>
+                            <p>Intense sparring at the district tournament</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="National Level Competition" data-desc="Representing Pune at the National Championship">
+                        <img src="images/tournaments/tourney_4.jpg" alt="National Competition" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>National Level</h4>
+                            <p>Representing Pune at the National Championship</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Winners Podium" data-desc="Proud winners on the podium">
+                        <img src="images/tournaments/tourney_5.jpg" alt="Podium" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Winners Podium</h4>
+                            <p>Proud winners on the podium</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Team Celebration" data-desc="Team celebrating after a successful tournament">
+                        <img src="images/tournaments/tourney_6.jpg" alt="Celebration" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Team Celebration</h4>
+                            <p>Team celebrating after a successful tournament</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════
+                 SECTION 3 — Practice Sessions
+            ══════════════════════════════════════════ -->
+            <div class="gallery-section">
+                <h2>🥋 Practice Sessions</h2>
+                <div class="photo-grid" data-section="Practice Sessions">
+
+                    <div class="photo-card" data-title="Morning Kata Drills" data-desc="Early morning kata practice in the dojo">
+                        <img src="images/practice/practice_1.jpg" alt="Morning Kata" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Morning Kata Drills</h4>
+                            <p>Early morning kata practice in the dojo</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Kihon Basics" data-desc="Students perfecting fundamental kihon techniques">
+                        <img src="images/practice/practice_2.jpg" alt="Kihon" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Kihon Basics</h4>
+                            <p>Students perfecting fundamental kihon techniques</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Sparring Practice" data-desc="Controlled kumite practice under instructor supervision">
+                        <img src="images/practice/practice_3.jpg" alt="Sparring" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Sparring Practice</h4>
+                            <p>Controlled kumite under instructor supervision</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Kids Batch" data-desc="Junior students learning karate with enthusiasm">
+                        <img src="images/practice/practice_4.jpg" alt="Kids Batch" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Kids Batch</h4>
+                            <p>Junior students learning karate with enthusiasm</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Outdoor Training" data-desc="Fresh-air training session on the grounds">
+                        <img src="images/practice/practice_5.jpg" alt="Outdoor Training" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Outdoor Training</h4>
+                            <p>Fresh-air training session on the grounds</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Instructor Guidance" data-desc="Sensei correcting technique one-on-one">
+                        <img src="images/practice/practice_6.jpg" alt="Instructor" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Instructor Guidance</h4>
+                            <p>Sensei correcting technique one-on-one</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Strength Conditioning" data-desc="Building core strength for powerful karate">
+                        <img src="images/practice/practice_7.jpg" alt="Conditioning" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Strength Conditioning</h4>
+                            <p>Building core strength for powerful karate</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Women's Batch" data-desc="Empowering women through karate">
+                        <img src="images/practice/practice_8.jpg" alt="Women Batch" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Women's Batch</h4>
+                            <p>Empowering women through karate</p>
+                        </div>
+                    </div>
+
+                    <div class="photo-card" data-title="Advanced Kata" data-desc="Black belt students mastering advanced kata">
+                        <img src="images/practice/practice_9.jpg" alt="Advanced Kata" loading="lazy">
+                        <div class="zoom-badge">🔍</div>
+                        <div class="photo-overlay">
+                            <h4>Advanced Kata</h4>
+                            <p>Black belt students mastering advanced kata</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+          
+
+        </div><!-- /container -->
+    </main>
+
+    <!-- ════ LIGHTBOX MODAL ════════════════════════════════════════ -->
+    <div class="modal-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image viewer">
+        <button class="modal-nav modal-prev" id="modalPrev" aria-label="Previous image">&#8592;</button>
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+            <img id="modalImg" src="" alt="">
+            <div class="modal-caption">
+                <h4 id="modalTitle"></h4>
+                <p  id="modalDesc"></p>
+            </div>
+        </div>
+        <button class="modal-nav modal-next" id="modalNext" aria-label="Next image">&#8594;</button>
+    </div>
+
+    <!-- ════ FOOTER ════════════════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-section">
+                    <h4>Welcome to Our Dojo</h4>
+                    <p>Begin your martial arts journey with us. Experience the discipline, fitness, and philosophy of traditional karate in a supportive environment.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Training Schedule</h4>
+                    <p>
+                        Monday &ndash; Friday: 6:00 AM &ndash; 9:00 PM<br>
+                        Saturday: 8:00 AM &ndash; 6:00 PM<br>
+                        Sunday: 10:00 AM &ndash; 4:00 PM
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="About.html">About Our Academy</a>
+                    <a href="Team.html">Meet Our Instructors</a>
+                    <a href="Images.html">See Our Gallery</a>
+                    <a href="Contact.html">Get Started Today</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>🥋 "One kick, a thousand times — that's the path to greatness." 🔁</p>
+                <p><strong>&copy; 2025 Dai-Ichi Martial Arts Karate Academy. All rights reserved.</strong></p>
+                <div class="footer-bottom-socials">
+                    <a href="https://www.instagram.com/ryobukai.india/?hl=en" target="_blank" rel="noopener noreferrer">
+                        <span class="sicon sicon-ig">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </span>
+                        Instagram
+                    </a>
+                    <a href="https://www.youtube.com/@daiichimartialartsacademy3989" target="_blank" rel="noopener noreferrer">
+                        <span class="sicon sicon-yt">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+                        </span>
+                        YouTube
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Developer Credit Bar -->
+    <div class="footer-credit">
+        <div class="footer-credit-inner">
+            <p>Developed and Designed by <span>Prajwal Shendge</span></p>
+            <div class="dev-icons">
+                <a href="https://www.instagram.com/prajwalshendge22/?hl=en" target="_blank" rel="noopener noreferrer">
+                    <span class="sicon sicon-ig">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </span>
+                    Instagram
+                </a>
+                <a href="mailto:prajwalshendge22@gmail.com">
+                    <span class="sicon" style="background:#EA4335;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </span>
+                    Gmail
+                </a>
+                <a href="https://www.linkedin.com/in/prajwal-shendge/" target="_blank" rel="noopener noreferrer">
+                    <span class="sicon" style="background:#0A66C2;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </span>
+                    LinkedIn
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ JAVASCRIPT ═════════════════════════════════════════════ -->
+    <script>
+        /* ── Mobile menu ── */
+        function toggleMobileMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+        document.querySelectorAll('.nav-link').forEach(function(link) {
+            link.addEventListener('click', function() {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+        document.addEventListener('click', function(e) {
+            var menu   = document.getElementById('navMenu');
+            var toggle = document.querySelector('.menu-toggle');
+            if (menu && toggle && !menu.contains(e.target) && !toggle.contains(e.target)) {
+                menu.classList.remove('active');
+            }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('navMenu').classList.remove('active');
+                closeLightbox();
+            }
+        });
+
+        /* ── Scroll-reveal for photo cards ── */
+        var revealObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+        document.querySelectorAll('.photo-card').forEach(function(card, i) {
+            card.style.transitionDelay = (i % 9 * 0.07) + 's';  /* reset delay per section */
+            revealObserver.observe(card);
+        });
+
+        /* ── Lightbox ── */
+        var allCards  = [];   /* flat list of all photo-cards across sections */
+        var currentIdx = 0;
+
+        function buildCardList() {
+            allCards = Array.from(document.querySelectorAll('.photo-card'));
+        }
+
+        function openLightbox(card) {
+            buildCardList();
+            currentIdx = allCards.indexOf(card);
+            showCard(currentIdx);
+            document.getElementById('lightboxModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function showCard(idx) {
+            var card  = allCards[idx];
+            var img   = card.querySelector('img');
+            document.getElementById('modalImg').src   = img.src;
+            document.getElementById('modalImg').alt   = img.alt;
+            document.getElementById('modalTitle').textContent = card.dataset.title || img.alt;
+            document.getElementById('modalDesc').textContent  = card.dataset.desc  || '';
+            /* Hide prev/next at edges */
+            document.getElementById('modalPrev').style.visibility = idx === 0 ? 'hidden' : 'visible';
+            document.getElementById('modalNext').style.visibility = idx === allCards.length - 1 ? 'hidden' : 'visible';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('modalPrev').addEventListener('click', function() {
+            if (currentIdx > 0) { currentIdx--; showCard(currentIdx); }
+        });
+        document.getElementById('modalNext').addEventListener('click', function() {
+            if (currentIdx < allCards.length - 1) { currentIdx++; showCard(currentIdx); }
+        });
+
+        /* Click outside modal-box to close */
+        document.getElementById('lightboxModal').addEventListener('click', function(e) {
+            if (e.target === this) closeLightbox();
+        });
+
+        /* Attach click to all photo-cards */
+        document.querySelectorAll('.photo-card').forEach(function(card) {
+            card.addEventListener('click', function() { openLightbox(this); });
+        });
+
+        /* Keyboard navigation */
+        document.addEventListener('keydown', function(e) {
+            if (!document.getElementById('lightboxModal').classList.contains('open')) return;
+            if (e.key === 'ArrowLeft')  { if (currentIdx > 0) { currentIdx--; showCard(currentIdx); } }
+            if (e.key === 'ArrowRight') { if (currentIdx < allCards.length - 1) { currentIdx++; showCard(currentIdx); } }
+        });
+    </script>
+
+</body>
+</html>
